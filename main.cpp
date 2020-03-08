@@ -2,6 +2,23 @@
 #include <limits>
 #include <string>
 
+static int readIntInRange(const std::string& prompt, int minVal, int maxVal) {
+    int val = 0;
+    while (true) {
+        std::cout << prompt;
+        if (std::cin >> val && val >= minVal && val <= maxVal) {
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return val;
+        }
+        if (std::cin.eof()) {
+            return minVal;
+        }
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Enter an integer between " << minVal << " and " << maxVal << ".\n";
+    }
+}
+
 int main() {
     while (true) {
         std::cout << "\n=== C++ CLI Toolkit ===\n";
@@ -10,15 +27,7 @@ int main() {
         std::cout << "3. Basic ATM\n";
         std::cout << "4. Contacts Manager\n";
         std::cout << "0. Exit\n";
-        int choice = 0;
-        std::cout << "Select option: ";
-        if (!(std::cin >> choice)) {
-            if (std::cin.eof()) break;
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Please enter a valid number.\n";
-            continue;
-        }
+        int choice = readIntInRange("Select option: ", 0, 4);
         if (choice == 0) break;
         switch (choice) {
             case 1: std::cout << "Unit Converter selected.\n"; break;
