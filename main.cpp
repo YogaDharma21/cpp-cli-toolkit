@@ -12,7 +12,13 @@ int main() {
         std::cout << "0. Exit\n";
         int choice = 0;
         std::cout << "Select option: ";
-        std::cin >> choice;
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) break;
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Please enter a valid number.\n";
+            continue;
+        }
         if (choice == 0) break;
         switch (choice) {
             case 1: std::cout << "Unit Converter selected.\n"; break;
