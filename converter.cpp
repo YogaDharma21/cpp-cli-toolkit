@@ -22,3 +22,11 @@ double kelvinToCelsius(double kelvin) {
     }
     return kelvin - 273.15;
 }
+
+double kmToMiles(double km) {
+    return km * 0.621371;
+}
+
+double milesToKm(double miles) {
+    return miles / 0.621371;
+}
