@@ -30,3 +30,19 @@ double kmToMiles(double km) {
 double milesToKm(double miles) {
     return miles / 0.621371;
 }
+
+double metersToFeet(double meters) {
+    return meters * 3.28084;
+}
+
+double feetToMeters(double feet) {
+    return feet / 3.28084;
+}
+
+double cmToInches(double cm) {
+    return cm / 2.54;
+}
+
+double inchesToCm(double inches) {
+    return inches * 2.54;
+}
