@@ -46,3 +46,15 @@ double cmToInches(double cm) {
 double inchesToCm(double inches) {
     return inches * 2.54;
 }
+
+double kgToPounds(double kg) {
+    return kg * 2.20462;
+}
+
+double poundsToKg(double pounds) {
+    return pounds / 2.20462;
+}
+
+double kgToGrams(double kg) {
+    return kg * 1000.0;
+}

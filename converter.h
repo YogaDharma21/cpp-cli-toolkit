@@ -11,5 +11,8 @@ double metersToFeet(double meters);
 double feetToMeters(double feet);
 double cmToInches(double cm);
 double inchesToCm(double inches);
+double kgToPounds(double kg);
+double poundsToKg(double pounds);
+double kgToGrams(double kg);
 
 #endif
