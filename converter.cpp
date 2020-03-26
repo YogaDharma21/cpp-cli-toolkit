@@ -1,5 +1,8 @@
 #include "converter.h"
 #include <stdexcept>
+#include <iostream>
+#include <limits>
+#include <string>
 
 double celsiusToFahrenheit(double celsius) {
     return (celsius * 9.0 / 5.0) + 32.0;
@@ -84,4 +87,57 @@ double kgToGrams(double kg) {
         throw std::invalid_argument("Kilograms cannot be negative.");
     }
     return kg * 1000.0;
+}
+
+void runConverterMenu() {
+    int choice = -1;
+    while (true) {
+        std::cout << "\n--- Unit Converter ---\n";
+        std::cout << "1. Celsius to Fahrenheit\n";
+        std::cout << "2. Celsius to Kelvin\n";
+        std::cout << "3. km to miles\n";
+        std::cout << "4. kg to pounds\n";
+        std::cout << "0. Back\nChoice: ";
+        if (!(std::cin >> choice)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid choice.\n";
+            continue;
+        }
+        if (choice == 0) {
+            break;
+        }
+        double val = 0.0;
+        std::cout << "Enter value: ";
+        if (!(std::cin >> val)) {
+            if (std::cin.eof()) {
+                break;
+            }
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid numeric value.\n";
+            continue;
+        }
+        try {
+            switch (choice) {
+                case 1:
+                    std::cout << "Result: " << celsiusToFahrenheit(val) << " F\n";
+                    break;
+                case 2:
+                    std::cout << "Result: " << celsiusToKelvin(val) << " K\n";
+                    break;
+                case 3:
+                    std::cout << "Result: " << kmToMiles(val) << " mi\n";
+                    break;
+                case 4:
+                    std::cout << "Result: " << kgToPounds(val) << " lb\n";
+                    break;
+                default:
+                    std::cout << "Unknown option.\n";
+                    break;
+            }
+        } catch (const std::invalid_argument& err) {
+            std::cout << "Error: " << err.what() << "\n";
+        }
+    }
 }

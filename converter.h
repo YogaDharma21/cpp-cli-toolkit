@@ -15,4 +15,6 @@ double kgToPounds(double kg);
 double poundsToKg(double pounds);
 double kgToGrams(double kg);
 
+void runConverterMenu();
+
 #endif
