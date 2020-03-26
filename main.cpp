@@ -1,3 +1,4 @@
+#include "converter.h"
 #include <iostream>
 #include <limits>
 #include <string>
@@ -30,7 +31,7 @@ int main() {
         int choice = readIntInRange("Select option: ", 0, 4);
         if (choice == 0) break;
         switch (choice) {
-            case 1: std::cout << "Unit Converter selected.\n"; break;
+            case 1: runConverterMenu(); break;
             case 2: std::cout << "Grade Calculator selected.\n"; break;
             case 3: std::cout << "Basic ATM selected.\n"; break;
             case 4: std::cout << "Contacts Manager selected.\n"; break;
