@@ -89,6 +89,20 @@ double kgToGrams(double kg) {
     return kg * 1000.0;
 }
 
+double kmhToMph(double kmh) {
+    if (kmh < 0.0) {
+        throw std::invalid_argument("Speed cannot be negative.");
+    }
+    return kmh * 0.621371;
+}
+
+double kmhToMs(double kmh) {
+    if (kmh < 0.0) {
+        throw std::invalid_argument("Speed cannot be negative.");
+    }
+    return kmh / 3.6;
+}
+
 void runConverterMenu() {
     int choice = -1;
     while (true) {
@@ -97,6 +111,7 @@ void runConverterMenu() {
         std::cout << "2. Celsius to Kelvin\n";
         std::cout << "3. km to miles\n";
         std::cout << "4. kg to pounds\n";
+        std::cout << "5. km/h to mph\n";
         std::cout << "0. Back\nChoice: ";
         if (!(std::cin >> choice)) {
             std::cin.clear();
@@ -131,6 +146,9 @@ void runConverterMenu() {
                     break;
                 case 4:
                     std::cout << "Result: " << kgToPounds(val) << " lb\n";
+                    break;
+                case 5:
+                    std::cout << "Result: " << kmhToMph(val) << " mph\n";
                     break;
                 default:
                     std::cout << "Unknown option.\n";

@@ -14,6 +14,8 @@ double inchesToCm(double inches);
 double kgToPounds(double kg);
 double poundsToKg(double pounds);
 double kgToGrams(double kg);
+double kmhToMph(double kmh);
+double kmhToMs(double kmh);
 
 void runConverterMenu();
 
