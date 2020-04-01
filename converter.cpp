@@ -3,6 +3,7 @@
 #include <iostream>
 #include <limits>
 #include <string>
+#include <iomanip>
 
 double celsiusToFahrenheit(double celsius) {
     return (celsius * 9.0 / 5.0) + 32.0;
@@ -104,6 +105,7 @@ double kmhToMs(double kmh) {
 }
 
 void runConverterMenu() {
+    std::cout << std::fixed << std::setprecision(2);
     int choice = -1;
     while (true) {
         std::cout << "\n--- Unit Converter ---\n";
