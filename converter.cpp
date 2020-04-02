@@ -116,6 +116,9 @@ void runConverterMenu() {
         std::cout << "5. km/h to mph\n";
         std::cout << "0. Back\nChoice: ";
         if (!(std::cin >> choice)) {
+            if (std::cin.eof()) {
+                break;
+            }
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Invalid choice.\n";
