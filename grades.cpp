@@ -19,7 +19,11 @@ std::string scoreToLetter(double score) {
 
 double letterToGpaPoints(const std::string& letter) {
     if (letter == "A") return 4.0;
+    if (letter == "A-") return 3.7;
+    if (letter == "B+") return 3.3;
     if (letter == "B") return 3.0;
+    if (letter == "B-") return 2.7;
+    if (letter == "C+") return 2.3;
     if (letter == "C") return 2.0;
     if (letter == "D") return 1.0;
     return 0.0;
