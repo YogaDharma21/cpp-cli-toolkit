@@ -1,0 +1,27 @@
+#include "grades.h"
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+
+std::string scoreToLetter(double score) {
+    if (score >= 90.0) return "A";
+    if (score >= 85.0) return "A-";
+    if (score >= 80.0) return "B+";
+    if (score >= 75.0) return "B";
+    if (score >= 70.0) return "B-";
+    if (score >= 65.0) return "C+";
+    if (score >= 60.0) return "C";
+    if (score >= 50.0) return "D";
+    return "F";
+}
+
+double letterToGpaPoints(const std::string& letter) {
+    if (letter == "A") return 4.0;
+    if (letter == "B") return 3.0;
+    if (letter == "C") return 2.0;
+    if (letter == "D") return 1.0;
+    return 0.0;
+}
+
