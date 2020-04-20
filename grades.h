@@ -12,5 +12,7 @@ struct CourseGrade {
 
 std::string scoreToLetter(double score);
 double letterToGpaPoints(const std::string& letter);
+double computeWeightedAverage(const std::vector<CourseGrade>& courses);
+double computeCumulativeGpa(const std::vector<CourseGrade>& courses);
 
 #endif

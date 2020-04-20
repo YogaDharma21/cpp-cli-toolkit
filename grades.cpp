@@ -37,3 +37,24 @@ double letterToGpaPoints(const std::string& letter) {
     return 0.0;
 }
 
+double computeWeightedAverage(const std::vector<CourseGrade>& courses) {
+    double weightedSum = 0.0;
+    int totalCredits = 0;
+    for (const auto& c : courses) {
+        weightedSum += c.score * c.credits;
+        totalCredits += c.credits;
+    }
+    return weightedSum / totalCredits;
+}
+
+double computeCumulativeGpa(const std::vector<CourseGrade>& courses) {
+    double pointSum = 0.0;
+    int totalCredits = 0;
+    for (const auto& c : courses) {
+        std::string letter = scoreToLetter(c.score);
+        pointSum += letterToGpaPoints(letter) * c.credits;
+        totalCredits += c.credits;
+    }
+    return pointSum / totalCredits;
+}
+
