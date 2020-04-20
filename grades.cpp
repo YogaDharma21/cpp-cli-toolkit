@@ -5,7 +5,15 @@
 #include <limits>
 #include <stdexcept>
 
+static double normalizeScore(double score) {
+    if (score < 0.0 || score > 100.0) {
+        throw std::invalid_argument("Score must be between 0 and 100.");
+    }
+    return score;
+}
+
 std::string scoreToLetter(double score) {
+    score = normalizeScore(score);
     if (score >= 90.0) return "A";
     if (score >= 85.0) return "A-";
     if (score >= 80.0) return "B+";
