@@ -86,3 +86,54 @@ double lowestCourseScore(const std::vector<CourseGrade>& courses) {
     return low;
 }
 
+void runGradeCalculatorMenu() {
+    std::vector<CourseGrade> courses;
+    int count = 0;
+    std::cout << "\nHow many courses to enter? ";
+    if (!(std::cin >> count) || count <= 0) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "No courses entered.\n";
+        return;
+    }
+    for (int i = 0; i < count; ++i) {
+        CourseGrade item;
+        std::cout << "Course " << (i + 1) << " name: ";
+        std::getline(std::cin, item.courseName);
+        if (item.courseName.empty()) {
+            item.courseName = "Course-" + std::to_string(i + 1);
+        }
+        std::cout << "Score (0-100): ";
+        double score = 0.0;
+        if (!(std::cin >> score) || score < 0.0 || score > 100.0) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid score, skipping course.\n";
+            continue;
+        }
+        std::cout << "Credits: ";
+        int credits = 0;
+        if (!(std::cin >> credits)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid credits, skipping course.\n";
+            continue;
+        }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        item.score = score;
+        item.credits = credits;
+        courses.push_back(item);
+    }
+    if (courses.empty()) {
+        std::cout << "No valid courses recorded.\n";
+        return;
+    }
+    for (const auto& c : courses) {
+        std::cout << c.courseName << ": " << c.score << " (" << scoreToLetter(c.score) << ")\n";
+    }
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Weighted Average: " << computeWeightedAverage(courses) << "\n";
+    std::cout << "Cumulative GPA:   " << computeCumulativeGpa(courses) << "\n";
+    std::cout << "Highest / Lowest: " << highestCourseScore(courses)
+              << " / " << lowestCourseScore(courses) << "\n";
+}

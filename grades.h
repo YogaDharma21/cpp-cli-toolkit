@@ -18,4 +18,6 @@ bool isPassingScore(double score);
 double highestCourseScore(const std::vector<CourseGrade>& courses);
 double lowestCourseScore(const std::vector<CourseGrade>& courses);
 
+void runGradeCalculatorMenu();
+
 #endif
