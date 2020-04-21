@@ -64,3 +64,25 @@ double computeCumulativeGpa(const std::vector<CourseGrade>& courses) {
     return pointSum / totalCredits;
 }
 
+bool isPassingScore(double score) {
+    return score >= 60.0;
+}
+
+double highestCourseScore(const std::vector<CourseGrade>& courses) {
+    if (courses.empty()) return 0.0;
+    double best = courses[0].score;
+    for (const auto& c : courses) {
+        best = std::max(best, c.score);
+    }
+    return best;
+}
+
+double lowestCourseScore(const std::vector<CourseGrade>& courses) {
+    if (courses.empty()) return 0.0;
+    double low = courses[0].score;
+    for (const auto& c : courses) {
+        low = std::min(low, c.score);
+    }
+    return low;
+}
+
