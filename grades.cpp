@@ -44,6 +44,9 @@ double computeWeightedAverage(const std::vector<CourseGrade>& courses) {
         weightedSum += c.score * c.credits;
         totalCredits += c.credits;
     }
+    if (totalCredits <= 0) {
+        return 0.0;
+    }
     return weightedSum / totalCredits;
 }
 
@@ -54,6 +57,9 @@ double computeCumulativeGpa(const std::vector<CourseGrade>& courses) {
         std::string letter = scoreToLetter(c.score);
         pointSum += letterToGpaPoints(letter) * c.credits;
         totalCredits += c.credits;
+    }
+    if (totalCredits <= 0) {
+        return 0.0;
     }
     return pointSum / totalCredits;
 }
