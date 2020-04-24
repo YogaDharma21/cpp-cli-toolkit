@@ -96,6 +96,7 @@ void runGradeCalculatorMenu() {
         std::cout << "No courses entered.\n";
         return;
     }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     for (int i = 0; i < count; ++i) {
         CourseGrade item;
         std::cout << "Course " << (i + 1) << " name: ";
