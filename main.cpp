@@ -1,4 +1,5 @@
 #include "converter.h"
+#include "grades.h"
 #include <iostream>
 #include <limits>
 #include <string>
@@ -32,7 +33,7 @@ int main() {
         if (choice == 0) break;
         switch (choice) {
             case 1: runConverterMenu(); break;
-            case 2: std::cout << "Grade Calculator selected.\n"; break;
+            case 2: runGradeCalculatorMenu(); break;
             case 3: std::cout << "Basic ATM selected.\n"; break;
             case 4: std::cout << "Contacts Manager selected.\n"; break;
             default: std::cout << "Invalid choice.\n"; break;
