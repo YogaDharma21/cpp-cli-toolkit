@@ -129,8 +129,20 @@ void runGradeCalculatorMenu() {
         std::cout << "No valid courses recorded.\n";
         return;
     }
+    std::cout << "\n" << std::left << std::setw(22) << "Course"
+              << std::right << std::setw(8) << "Score"
+              << std::setw(9) << "Credits"
+              << std::setw(8) << "Grade"
+              << std::setw(8) << "Status" << "\n";
+    std::cout << std::string(55, '-') << "\n";
     for (const auto& c : courses) {
-        std::cout << c.courseName << ": " << c.score << " (" << scoreToLetter(c.score) << ")\n";
+        std::string letter = scoreToLetter(c.score);
+        std::string status = isPassingScore(c.score) ? "PASS" : "FAIL";
+        std::cout << std::left << std::setw(22) << c.courseName
+                  << std::right << std::setw(8) << std::fixed << std::setprecision(1) << c.score
+                  << std::setw(9) << c.credits
+                  << std::setw(8) << letter
+                  << std::setw(8) << status << "\n";
     }
     std::cout << std::fixed << std::setprecision(2);
     std::cout << "Weighted Average: " << computeWeightedAverage(courses) << "\n";
