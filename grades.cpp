@@ -41,6 +41,7 @@ double computeWeightedAverage(const std::vector<CourseGrade>& courses) {
     double weightedSum = 0.0;
     int totalCredits = 0;
     for (const auto& c : courses) {
+        if (c.credits <= 0) continue;
         weightedSum += c.score * c.credits;
         totalCredits += c.credits;
     }
@@ -54,6 +55,7 @@ double computeCumulativeGpa(const std::vector<CourseGrade>& courses) {
     double pointSum = 0.0;
     int totalCredits = 0;
     for (const auto& c : courses) {
+        if (c.credits <= 0) continue;
         std::string letter = scoreToLetter(c.score);
         pointSum += letterToGpaPoints(letter) * c.credits;
         totalCredits += c.credits;
@@ -121,6 +123,10 @@ void runGradeCalculatorMenu() {
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (credits <= 0) {
+            std::cout << "Credits must be positive.\n";
+            continue;
+        }
         item.score = score;
         item.credits = credits;
         courses.push_back(item);
