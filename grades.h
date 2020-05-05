@@ -17,6 +17,7 @@ double computeCumulativeGpa(const std::vector<CourseGrade>& courses);
 bool isPassingScore(double score);
 double highestCourseScore(const std::vector<CourseGrade>& courses);
 double lowestCourseScore(const std::vector<CourseGrade>& courses);
+double requiredFinalScore(double currentScore, double currentWeight, double targetScore);
 
 void runGradeCalculatorMenu();
 

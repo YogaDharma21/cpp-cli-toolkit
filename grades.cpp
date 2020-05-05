@@ -88,6 +88,14 @@ double lowestCourseScore(const std::vector<CourseGrade>& courses) {
     return low;
 }
 
+double requiredFinalScore(double currentScore, double currentWeight, double targetScore) {
+    if (currentWeight <= 0.0 || currentWeight >= 1.0) {
+        throw std::invalid_argument("Current weight must be between 0 and 1.");
+    }
+    double finalWeight = 1.0 - currentWeight;
+    return (targetScore - currentScore * currentWeight) / finalWeight;
+}
+
 void runGradeCalculatorMenu() {
     std::vector<CourseGrade> courses;
     int count = 0;
