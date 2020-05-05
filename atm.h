@@ -1,0 +1,16 @@
+#ifndef ATM_H
+#define ATM_H
+
+#include <string>
+#include <vector>
+
+struct AtmAccount {
+    std::string owner = "Student";
+    std::string pin = "1234";
+    double balance = 500.0;
+};
+
+bool verifyPin(AtmAccount& account, const std::string& enteredPin);
+double getBalance(const AtmAccount& account);
+
+#endif
