@@ -1,0 +1,20 @@
+#include "atm.h"
+#include <cmath>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <sstream>
+
+static std::string formatAmountText(double amount) {
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(2) << amount;
+    return oss.str();
+}
+
+bool verifyPin(AtmAccount& account, const std::string& enteredPin) {
+    return account.pin == enteredPin;
+}
+
+double getBalance(const AtmAccount& account) {
+    return account.balance;
+}
