@@ -18,3 +18,11 @@ bool verifyPin(AtmAccount& account, const std::string& enteredPin) {
 double getBalance(const AtmAccount& account) {
     return account.balance;
 }
+
+bool depositFunds(AtmAccount& account, double amount) {
+    if (amount <= 0.0) {
+        return false;
+    }
+    account.balance += amount;
+    return true;
+}
