@@ -13,5 +13,6 @@ struct AtmAccount {
 bool verifyPin(AtmAccount& account, const std::string& enteredPin);
 double getBalance(const AtmAccount& account);
 bool depositFunds(AtmAccount& account, double amount);
+bool withdrawFunds(AtmAccount& account, double amount);
 
 #endif

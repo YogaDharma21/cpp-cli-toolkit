@@ -26,3 +26,14 @@ bool depositFunds(AtmAccount& account, double amount) {
     account.balance += amount;
     return true;
 }
+
+bool withdrawFunds(AtmAccount& account, double amount) {
+    if (amount <= 0.0) {
+        return false;
+    }
+    if (amount > account.balance) {
+        return false;
+    }
+    account.balance -= amount;
+    return true;
+}
