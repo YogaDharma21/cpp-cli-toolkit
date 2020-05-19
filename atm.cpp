@@ -31,6 +31,9 @@ bool withdrawFunds(AtmAccount& account, double amount) {
     if (amount <= 0.0) {
         return false;
     }
+    if (amount < 10.0 || amount > 1000.0) {
+        return false;
+    }
     if (amount > account.balance) {
         return false;
     }
