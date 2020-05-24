@@ -24,6 +24,7 @@ bool depositFunds(AtmAccount& account, double amount) {
         return false;
     }
     account.balance += amount;
+    account.history.push_back("Deposit: +" + formatAmountText(amount));
     return true;
 }
 
@@ -38,5 +39,10 @@ bool withdrawFunds(AtmAccount& account, double amount) {
         return false;
     }
     account.balance -= amount;
+    account.history.push_back("Withdraw: -" + formatAmountText(amount));
     return true;
+}
+
+std::vector<std::string> getRecentHistory(const AtmAccount& account) {
+    return account.history;
 }
