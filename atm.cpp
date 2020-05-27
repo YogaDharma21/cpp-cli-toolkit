@@ -43,6 +43,20 @@ bool withdrawFunds(AtmAccount& account, double amount) {
     return true;
 }
 
+bool changePin(AtmAccount& account, const std::string& oldPin, const std::string& newPin) {
+    if (account.pin != oldPin || newPin.size() != 4) {
+        return false;
+    }
+    for (char ch : newPin) {
+        if (ch < '0' || ch > '9') {
+            return false;
+        }
+    }
+    account.pin = newPin;
+    account.history.push_back("PIN updated");
+    return true;
+}
+
 std::vector<std::string> getRecentHistory(const AtmAccount& account) {
     return account.history;
 }
