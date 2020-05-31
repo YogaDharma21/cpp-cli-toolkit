@@ -12,7 +12,18 @@ static std::string formatAmountText(double amount) {
 }
 
 bool verifyPin(AtmAccount& account, const std::string& enteredPin) {
-    return account.pin == enteredPin;
+    if (account.locked) {
+        return false;
+    }
+    if (account.pin == enteredPin) {
+        account.failedAttempts = 0;
+        return true;
+    }
+    account.failedAttempts += 1;
+    if (account.failedAttempts >= 3) {
+        account.locked = true;
+    }
+    return false;
 }
 
 double getBalance(const AtmAccount& account) {

@@ -9,6 +9,8 @@ struct AtmAccount {
     std::string pin = "1234";
     double balance = 500.0;
     std::vector<std::string> history;
+    int failedAttempts = 0;
+    bool locked = false;
 };
 
 bool verifyPin(AtmAccount& account, const std::string& enteredPin);
