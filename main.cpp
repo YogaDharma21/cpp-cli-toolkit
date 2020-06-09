@@ -1,3 +1,4 @@
+#include "atm.h"
 #include "converter.h"
 #include "grades.h"
 #include <iostream>
@@ -22,6 +23,7 @@ static int readIntInRange(const std::string& prompt, int minVal, int maxVal) {
 }
 
 int main() {
+    AtmAccount atmAccount;
     while (true) {
         std::cout << "\n=== C++ CLI Toolkit ===\n";
         std::cout << "1. Unit Converter\n";
@@ -34,7 +36,7 @@ int main() {
         switch (choice) {
             case 1: runConverterMenu(); break;
             case 2: runGradeCalculatorMenu(); break;
-            case 3: std::cout << "Basic ATM selected.\n"; break;
+            case 3: runAtmMenu(atmAccount); break;
             case 4: std::cout << "Contacts Manager selected.\n"; break;
             default: std::cout << "Invalid choice.\n"; break;
         }
