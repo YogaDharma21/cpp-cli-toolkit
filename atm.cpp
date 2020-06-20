@@ -31,7 +31,7 @@ double getBalance(const AtmAccount& account) {
 }
 
 bool depositFunds(AtmAccount& account, double amount) {
-    if (amount <= 0.0) {
+    if (!std::isfinite(amount) || amount <= 0.0) {
         return false;
     }
     account.balance += amount;
@@ -40,7 +40,7 @@ bool depositFunds(AtmAccount& account, double amount) {
 }
 
 bool withdrawFunds(AtmAccount& account, double amount) {
-    if (amount <= 0.0) {
+    if (!std::isfinite(amount) || amount <= 0.0) {
         return false;
     }
     if (amount < 10.0 || amount > 1000.0) {
