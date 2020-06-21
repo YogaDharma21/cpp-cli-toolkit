@@ -69,7 +69,10 @@ bool changePin(AtmAccount& account, const std::string& oldPin, const std::string
 }
 
 std::vector<std::string> getRecentHistory(const AtmAccount& account) {
-    return account.history;
+    if (account.history.size() <= 10) {
+        return account.history;
+    }
+    return std::vector<std::string>(account.history.end() - 10, account.history.end());
 }
 
 void runAtmMenu(AtmAccount& account) {
