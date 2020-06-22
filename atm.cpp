@@ -5,9 +5,9 @@
 #include <limits>
 #include <sstream>
 
-static std::string formatAmountText(double amount) {
+static std::string formatMoney(double amount) {
     std::ostringstream oss;
-    oss << std::fixed << std::setprecision(2) << amount;
+    oss << "$" << std::fixed << std::setprecision(2) << amount;
     return oss.str();
 }
 
@@ -35,7 +35,7 @@ bool depositFunds(AtmAccount& account, double amount) {
         return false;
     }
     account.balance += amount;
-    account.history.push_back("Deposit: +" + formatAmountText(amount));
+    account.history.push_back("Deposit: +" + formatMoney(amount));
     return true;
 }
 
@@ -50,7 +50,7 @@ bool withdrawFunds(AtmAccount& account, double amount) {
         return false;
     }
     account.balance -= amount;
-    account.history.push_back("Withdraw: -" + formatAmountText(amount));
+    account.history.push_back("Withdraw: -" + formatMoney(amount));
     return true;
 }
 
@@ -99,7 +99,7 @@ void runAtmMenu(AtmAccount& account) {
         }
         if (choice == 0) break;
         if (choice == 1) {
-                std::cout << "Balance: $" << std::fixed << std::setprecision(2) << getBalance(account) << "\n";
+                std::cout << "Balance: " << formatMoney(getBalance(account)) << "\n";
         } else if (choice == 2) {
             double amt = 0.0;
             std::cout << "Deposit amount: ";
