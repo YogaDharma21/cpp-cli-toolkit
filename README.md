@@ -10,3 +10,7 @@ Beginner C++17 console utilities built as modular header and source pairs.
 ## Grade Calculator
 - Converts numeric scores (0-100) into letter grades and 4.0 GPA points.
 - Computes credit-weighted GPA, pass/fail summary, and target final score.
+
+## Basic ATM Menu
+- Default demo PIN is `1234` with 3-attempt lockout protection.
+- Supports balance check, validated deposits, bounded withdrawals, PIN change, and last 10 transactions.
