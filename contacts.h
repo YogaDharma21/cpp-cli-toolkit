@@ -1,0 +1,16 @@
+#ifndef CONTACTS_H
+#define CONTACTS_H
+
+#include <string>
+#include <vector>
+
+struct Contact {
+    std::string name;
+    std::string phone;
+    std::string email;
+};
+
+std::vector<Contact> loadContacts(const std::string& path);
+bool saveContacts(const std::string& path, const std::vector<Contact>& contacts);
+
+#endif
