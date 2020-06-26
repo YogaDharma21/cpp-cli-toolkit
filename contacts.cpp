@@ -1,0 +1,40 @@
+#include "contacts.h"
+#include <algorithm>
+#include <cctype>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <sstream>
+
+static std::string toLowerCopy(const std::string& text) {
+    std::string out = text;
+    for (char& ch : out) {
+        ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    }
+    return out;
+}
+
+std::vector<Contact> loadContacts(const std::string& path) {
+    std::vector<Contact> contacts;
+    std::ifstream in(path);
+    if (!in) {
+        return contacts;
+    }
+    std::string line;
+    while (std::getline(in, line)) {
+        std::istringstream iss(line);
+        std::string name, phone, email;
+        std::getline(iss, name, '|');
+        std::getline(iss, phone, '|');
+        std::getline(iss, email);
+        contacts.push_back({name, phone, email});
+    }
+    return contacts;
+}
+
+bool saveContacts(const std::string& path, const std::vector<Contact>& contacts) {
+    (void)path;
+    (void)contacts;
+    return false;
+}
+
