@@ -22,12 +22,14 @@ std::vector<Contact> loadContacts(const std::string& path) {
     }
     std::string line;
     while (std::getline(in, line)) {
+        if (line.empty()) continue;
         std::istringstream iss(line);
         std::string name, phone, email;
-        std::getline(iss, name, '|');
-        std::getline(iss, phone, '|');
-        std::getline(iss, email);
-        contacts.push_back({name, phone, email});
+        if (std::getline(iss, name, '|') && std::getline(iss, phone, '|') && std::getline(iss, email)) {
+            if (!name.empty() && !phone.empty() && !email.empty()) {
+                contacts.push_back({name, phone, email});
+            }
+        }
     }
     return contacts;
 }
