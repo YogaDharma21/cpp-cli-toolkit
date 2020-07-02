@@ -35,8 +35,13 @@ std::vector<Contact> loadContacts(const std::string& path) {
 }
 
 bool saveContacts(const std::string& path, const std::vector<Contact>& contacts) {
-    (void)path;
-    (void)contacts;
-    return false;
+    std::ofstream out(path, std::ios::trunc);
+    if (!out.is_open()) {
+        return false;
+    }
+    for (const auto& c : contacts) {
+        out << c.name << "|" << c.phone << "|" << c.email << "\n";
+    }
+    return out.good();
 }
 
