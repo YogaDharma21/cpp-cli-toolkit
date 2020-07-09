@@ -72,3 +72,13 @@ std::vector<Contact> searchContacts(const std::vector<Contact>& contacts, const 
     return matches;
 }
 
+bool deleteContactByName(std::vector<Contact>& contacts, const std::string& name) {
+    std::string target = toLowerCopy(name);
+    auto it = std::remove_if(contacts.begin(), contacts.end(), [&](const Contact& c) {
+        return toLowerCopy(c.name) == target;
+    });
+    if (it == contacts.end()) return false;
+    contacts.erase(it, contacts.end());
+    return true;
+}
+

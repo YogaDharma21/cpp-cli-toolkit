@@ -15,5 +15,6 @@ bool saveContacts(const std::string& path, const std::vector<Contact>& contacts)
 bool addContact(std::vector<Contact>& contacts, const Contact& entry);
 void listContacts(const std::vector<Contact>& contacts);
 std::vector<Contact> searchContacts(const std::vector<Contact>& contacts, const std::string& query);
+bool deleteContactByName(std::vector<Contact>& contacts, const std::string& name);
 
 #endif
