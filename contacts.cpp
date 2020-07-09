@@ -61,3 +61,14 @@ void listContacts(const std::vector<Contact>& contacts) {
     }
 }
 
+std::vector<Contact> searchContacts(const std::vector<Contact>& contacts, const std::string& query) {
+    std::vector<Contact> matches;
+    std::string needle = toLowerCopy(query);
+    for (const auto& c : contacts) {
+        if (toLowerCopy(c.name).find(needle) != std::string::npos) {
+            matches.push_back(c);
+        }
+    }
+    return matches;
+}
+
