@@ -12,5 +12,7 @@ struct Contact {
 
 std::vector<Contact> loadContacts(const std::string& path);
 bool saveContacts(const std::string& path, const std::vector<Contact>& contacts);
+bool addContact(std::vector<Contact>& contacts, const Contact& entry);
+void listContacts(const std::vector<Contact>& contacts);
 
 #endif

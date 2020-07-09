@@ -45,3 +45,19 @@ bool saveContacts(const std::string& path, const std::vector<Contact>& contacts)
     return out.good();
 }
 
+bool addContact(std::vector<Contact>& contacts, const Contact& entry) {
+    if (entry.name.empty() || entry.phone.empty()) return false;
+    contacts.push_back(entry);
+    return true;
+}
+
+void listContacts(const std::vector<Contact>& contacts) {
+    if (contacts.empty()) {
+        std::cout << "No contacts saved.\n";
+        return;
+    }
+    for (std::size_t i = 0; i < contacts.size(); ++i) {
+        std::cout << (i + 1) << ". " << contacts[i].name << " | " << contacts[i].phone << " | " << contacts[i].email << "\n";
+    }
+}
+
