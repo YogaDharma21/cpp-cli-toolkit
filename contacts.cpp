@@ -14,6 +14,17 @@ static std::string toLowerCopy(const std::string& text) {
     return out;
 }
 
+static std::string sanitizeField(const std::string& raw) {
+    std::string clean;
+    clean.reserve(raw.size());
+    for (char ch : raw) {
+        if (ch != '|' && ch != '\n' && ch != '\r') {
+            clean.push_back(ch);
+        }
+    }
+    return clean;
+}
+
 std::vector<Contact> loadContacts(const std::string& path) {
     std::vector<Contact> contacts;
     std::ifstream in(path);
@@ -40,7 +51,7 @@ bool saveContacts(const std::string& path, const std::vector<Contact>& contacts)
         return false;
     }
     for (const auto& c : contacts) {
-        out << c.name << "|" << c.phone << "|" << c.email << "\n";
+        out << sanitizeField(c.name) << "|" << sanitizeField(c.phone) << "|" << sanitizeField(c.email) << "\n";
     }
     return out.good();
 }
