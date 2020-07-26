@@ -56,8 +56,21 @@ bool saveContacts(const std::string& path, const std::vector<Contact>& contacts)
     return out.good();
 }
 
+bool isValidPhone(const std::string& phone) {
+    int digits = 0;
+    for (char ch : phone) {
+        if (std::isdigit(static_cast<unsigned char>(ch))) {
+            digits++;
+        } else if (ch != '-' && ch != ' ' && ch != '+') {
+            return false;
+        }
+    }
+    return digits >= 6 && digits <= 15;
+}
+
 bool addContact(std::vector<Contact>& contacts, const Contact& entry) {
     if (entry.name.empty() || entry.phone.empty()) return false;
+    if (!isValidPhone(entry.phone)) return false;
     contacts.push_back(entry);
     return true;
 }
