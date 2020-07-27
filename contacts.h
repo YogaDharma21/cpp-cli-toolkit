@@ -18,4 +18,6 @@ std::vector<Contact> searchContacts(const std::vector<Contact>& contacts, const 
 bool deleteContactByName(std::vector<Contact>& contacts, const std::string& name);
 bool isValidPhone(const std::string& phone);
 
+void runContactsMenu(const std::string& path);
+
 #endif

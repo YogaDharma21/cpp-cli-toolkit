@@ -106,3 +106,51 @@ bool deleteContactByName(std::vector<Contact>& contacts, const std::string& name
     return true;
 }
 
+void runContactsMenu(const std::string& path) {
+    std::vector<Contact> contacts = loadContacts(path);
+    int choice = -1;
+    while (true) {
+        std::cout << "\n--- Contacts (" << contacts.size() << ") ---\n";
+        std::cout << "1. List All\n2. Search\n3. Add Contact\n4. Delete Contact\n0. Save & Back\nChoice: ";
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) break;
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            continue;
+        }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (choice == 0) {
+            saveContacts(path, contacts);
+            break;
+        }
+        if (choice == 1) {
+            listContacts(contacts);
+        } else if (choice == 2) {
+            std::string q;
+            std::cout << "Search name: ";
+            std::getline(std::cin, q);
+            listContacts(searchContacts(contacts, q));
+        } else if (choice == 3) {
+            Contact c;
+            std::cout << "Name: "; std::getline(std::cin, c.name);
+            std::cout << "Phone: "; std::getline(std::cin, c.phone);
+            std::cout << "Email: "; std::getline(std::cin, c.email);
+            if (addContact(contacts, c)) {
+                saveContacts(path, contacts);
+                std::cout << "Contact added.\n";
+            } else {
+                std::cout << "Invalid contact fields.\n";
+            }
+        } else if (choice == 4) {
+            std::string name;
+            std::cout << "Exact name to delete: ";
+            std::getline(std::cin, name);
+            if (deleteContactByName(contacts, name)) {
+                saveContacts(path, contacts);
+                std::cout << "Contact deleted.\n";
+            } else {
+                std::cout << "Contact not found.\n";
+            }
+        }
+    }
+}
