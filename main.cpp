@@ -1,4 +1,5 @@
 #include "atm.h"
+#include "contacts.h"
 #include "converter.h"
 #include "grades.h"
 #include <iostream>
@@ -37,7 +38,7 @@ int main() {
             case 1: runConverterMenu(); break;
             case 2: runGradeCalculatorMenu(); break;
             case 3: runAtmMenu(atmAccount); break;
-            case 4: std::cout << "Contacts Manager selected.\n"; break;
+            case 4: runContactsMenu("data/contacts.txt"); break;
             default: std::cout << "Invalid choice.\n"; break;
         }
     }
