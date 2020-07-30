@@ -106,12 +106,26 @@ bool deleteContactByName(std::vector<Contact>& contacts, const std::string& name
     return true;
 }
 
+bool editContact(std::vector<Contact>& contacts, const std::string& name,
+                 const std::string& newPhone, const std::string& newEmail) {
+    if (!isValidPhone(newPhone) || newEmail.empty()) return false;
+    std::string target = toLowerCopy(name);
+    for (auto& c : contacts) {
+        if (toLowerCopy(c.name) == target) {
+            c.phone = newPhone;
+            c.email = newEmail;
+            return true;
+        }
+    }
+    return false;
+}
+
 void runContactsMenu(const std::string& path) {
     std::vector<Contact> contacts = loadContacts(path);
     int choice = -1;
     while (true) {
         std::cout << "\n--- Contacts (" << contacts.size() << ") ---\n";
-        std::cout << "1. List All\n2. Search\n3. Add Contact\n4. Delete Contact\n0. Save & Back\nChoice: ";
+        std::cout << "1. List All\n2. Search\n3. Add Contact\n4. Delete Contact\n5. Edit Contact\n0. Save & Back\nChoice: ";
         if (!(std::cin >> choice)) {
             if (std::cin.eof()) break;
             std::cin.clear();
@@ -150,6 +164,17 @@ void runContactsMenu(const std::string& path) {
                 std::cout << "Contact deleted.\n";
             } else {
                 std::cout << "Contact not found.\n";
+            }
+        } else if (choice == 5) {
+            std::string name, phone, email;
+            std::cout << "Existing name: "; std::getline(std::cin, name);
+            std::cout << "New phone: "; std::getline(std::cin, phone);
+            std::cout << "New email: "; std::getline(std::cin, email);
+            if (editContact(contacts, name, phone, email)) {
+                saveContacts(path, contacts);
+                std::cout << "Contact updated.\n";
+            } else {
+                std::cout << "Contact not found or invalid details.\n";
             }
         }
     }

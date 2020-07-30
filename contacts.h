@@ -17,6 +17,7 @@ void listContacts(const std::vector<Contact>& contacts);
 std::vector<Contact> searchContacts(const std::vector<Contact>& contacts, const std::string& query);
 bool deleteContactByName(std::vector<Contact>& contacts, const std::string& name);
 bool isValidPhone(const std::string& phone);
+bool editContact(std::vector<Contact>& contacts, const std::string& name, const std::string& newPhone, const std::string& newEmail);
 
 void runContactsMenu(const std::string& path);
 
