@@ -28,7 +28,7 @@ static std::string sanitizeField(const std::string& raw) {
 std::vector<Contact> loadContacts(const std::string& path) {
     std::vector<Contact> contacts;
     std::ifstream in(path);
-    if (!in) {
+    if (!in.is_open()) {
         return contacts;
     }
     std::string line;
