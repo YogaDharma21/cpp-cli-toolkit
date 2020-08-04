@@ -80,8 +80,12 @@ void listContacts(const std::vector<Contact>& contacts) {
         std::cout << "No contacts saved.\n";
         return;
     }
-    for (std::size_t i = 0; i < contacts.size(); ++i) {
-        std::cout << (i + 1) << ". " << contacts[i].name << " | " << contacts[i].phone << " | " << contacts[i].email << "\n";
+    std::vector<Contact> sorted = contacts;
+    std::sort(sorted.begin(), sorted.end(), [](const Contact& a, const Contact& b) {
+        return toLowerCopy(a.name) < toLowerCopy(b.name);
+    });
+    for (std::size_t i = 0; i < sorted.size(); ++i) {
+        std::cout << (i + 1) << ". " << sorted[i].name << " | " << sorted[i].phone << " | " << sorted[i].email << "\n";
     }
 }
 
