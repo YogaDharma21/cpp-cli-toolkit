@@ -1,3 +1,6 @@
 Alice Tan|555-0101|alice.tan@example.com
 Budi Santoso|555-0142|budi.s@example.com
 Clara Wijaya|555-0188|clara.w@example.com
+David Lim|555-0210|david.lim@example.com
+Elena Putri|555-0233|elena.p@example.com
+Farhan Rahman|555-0279|farhan.r@example.com
