@@ -97,6 +97,7 @@ void runAtmMenu(AtmAccount& account) {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         if (choice == 0) break;
         if (choice == 1) {
                 std::cout << "Balance: " << formatMoney(getBalance(account)) << "\n";

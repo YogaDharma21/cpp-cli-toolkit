@@ -124,6 +124,7 @@ void runConverterMenu() {
             std::cout << "Invalid choice.\n";
             continue;
         }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         if (choice == 0) {
             break;
         }
