@@ -25,6 +25,7 @@ static int readIntInRange(const std::string& prompt, int minVal, int maxVal) {
 
 int main() {
     AtmAccount atmAccount;
+    int actionsTaken = 0;
     while (true) {
         std::cout << "\n=== C++ CLI Toolkit ===\n";
         std::cout << "1. Unit Converter\n";
@@ -34,6 +35,7 @@ int main() {
         std::cout << "0. Exit\n";
         int choice = readIntInRange("Select option: ", 0, 4);
         if (choice == 0) break;
+        actionsTaken++;
         switch (choice) {
             case 1: runConverterMenu(); break;
             case 2: runGradeCalculatorMenu(); break;
@@ -42,6 +44,6 @@ int main() {
             default: std::cout << "Invalid choice.\n"; break;
         }
     }
-    std::cout << "Goodbye.\n";
+    std::cout << "Goodbye. Session actions: " << actionsTaken << "\n";
     return 0;
 }
