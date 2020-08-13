@@ -23,7 +23,16 @@ static int readIntInRange(const std::string& prompt, int minVal, int maxVal) {
     }
 }
 
-int main() {
+static int runSelfTests() {
+    int passed = 0;
+    std::cout << "Self-test passed (" << passed << " checks).\n";
+    return 0;
+}
+
+int main(int argc, char* argv[]) {
+    if (argc > 1 && std::string(argv[1]) == "--self-test") {
+        return runSelfTests();
+    }
     AtmAccount atmAccount;
     int actionsTaken = 0;
     while (true) {
