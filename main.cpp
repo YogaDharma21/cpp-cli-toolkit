@@ -2,6 +2,8 @@
 #include "contacts.h"
 #include "converter.h"
 #include "grades.h"
+#include <cmath>
+#include <cstdio>
 #include <iostream>
 #include <limits>
 #include <string>
@@ -25,6 +27,12 @@ static int readIntInRange(const std::string& prompt, int minVal, int maxVal) {
 
 static int runSelfTests() {
     int passed = 0;
+    if (std::fabs(celsiusToFahrenheit(100.0) - 212.0) > 1e-6) return 1;
+    if (std::fabs(kmToMiles(10.0) - 6.21371) > 1e-4) return 1;
+    if (scoreToLetter(92.0) != "A") return 1;
+    std::vector<CourseGrade> sample = {{"CS101", 91.0, 3}, {"MATH", 76.0, 3}};
+    if (computeWeightedAverage(sample) < 83.0) return 1;
+    passed += 4;
     std::cout << "Self-test passed (" << passed << " checks).\n";
     return 0;
 }
