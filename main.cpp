@@ -33,6 +33,17 @@ static int runSelfTests() {
     std::vector<CourseGrade> sample = {{"CS101", 91.0, 3}, {"MATH", 76.0, 3}};
     if (computeWeightedAverage(sample) < 83.0) return 1;
     passed += 4;
+    AtmAccount acct;
+    if (!verifyPin(acct, "1234")) return 1;
+    if (!depositFunds(acct, 100.0) || acct.balance != 600.0) return 1;
+    if (!withdrawFunds(acct, 150.0) || acct.balance != 450.0) return 1;
+    const std::string tmpPath = "data/test_contacts_tmp.txt";
+    std::vector<Contact> items = {{"Test User", "555-0199", "t@example.com"}};
+    if (!saveContacts(tmpPath, items)) return 1;
+    auto loaded = loadContacts(tmpPath);
+    std::remove(tmpPath.c_str());
+    if (loaded.size() != 1 || loaded[0].name != "Test User") return 1;
+    passed += 4;
     std::cout << "Self-test passed (" << passed << " checks).\n";
     return 0;
 }
