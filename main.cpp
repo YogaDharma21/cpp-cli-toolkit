@@ -62,6 +62,7 @@ int main(int argc, char* argv[]) {
         std::cout << "4. Contacts Manager\n";
         std::cout << "0. Exit\n";
         int choice = readIntInRange("Select option: ", 0, 4);
+        if (std::cin.eof()) break;
         if (choice == 0) break;
         actionsTaken++;
         switch (choice) {
