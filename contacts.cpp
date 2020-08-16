@@ -33,6 +33,9 @@ std::vector<Contact> loadContacts(const std::string& path) {
     }
     std::string line;
     while (std::getline(in, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         if (line.empty()) continue;
         std::istringstream iss(line);
         std::string name, phone, email;
