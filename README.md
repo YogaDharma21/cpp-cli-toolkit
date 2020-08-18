@@ -18,3 +18,10 @@ Beginner C++17 console utilities built as modular header and source pairs.
 ## File-Backed Contacts
 - Stores records in `data/contacts.txt` using `name|phone|email` pipe format.
 - Supports listing sorted alphabetically, searching by name, adding, editing, and deleting.
+
+## Build and Run
+```bash
+g++ -std=c++17 -Wall -Wextra -o toolkit main.cpp converter.cpp grades.cpp atm.cpp contacts.cpp
+./toolkit
+./toolkit --self-test
+```
