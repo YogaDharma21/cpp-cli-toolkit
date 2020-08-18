@@ -4,3 +4,5 @@
 *.obj
 build/
 .vscode/
+data/test_contacts*.txt
+*.tmp
